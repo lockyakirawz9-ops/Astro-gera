@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7200ff">
+<meta name="apple-mobile-web-app-title" content="Astro Gera">
+<title>ASTRO GERA</title>
+
+<style>
+:root {
+  --purple:#a855f7;
+  --pink:#ec36ff;
+  --bg:#090511;
+  --card:rgba(13,7,24,.92);
+  --muted:#c8b9d8;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  min-height:100vh;
+  color:white;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(145deg,#090511,#210638,#090511);
+}
+header {text-align:center;padding:30px 15px}
+.logo {
+  width:90px;height:90px;
+  margin:auto;
+  border-radius:24px;
+  display:grid;place-items:center;
+  font-size:48px;
+  background:linear-gradient(135deg,#260044,#a855f7);
+  box-shadow:0 0 25px #a855f7;
+}
+h1 {
+  font-size:38px;
+  margin:12px 0 5px;
+  text-shadow:0 0 18px #a855f7;
+}
+header p {color:#e5d5f7}
+main {width:min(720px,92%);margin:auto}
+.panel {
+  background:var(--card);
+  border:1px solid #a855f766;
+  border-radius:20px;
+  padding:20px;
+  margin:15px 0;
+  box-shadow:0 10px 35px #0008;
+}
+label {display:block;margin:13px 0 7px;font-weight:bold}
+input,select {
+  width:100%;padding:14px;
+  border-radius:12px;
+  border:1px solid #8b5ab7;
+  background:#170d25;color:white;
+  font-size:16px;
+}
+button {
+  width:100%;padding:15px;
+  margin-top:18px;
+  border:0;border-radius:13px;
+  color:white;font-weight:bold;font-size:16px;
+  background:linear-gradient(100deg,#6d28d9,#c026d3);
+  box-shadow:0 0 18px #9333ea66;
+}
+.grid,.result {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.tile {
+  background:#1b1029;
+  border:1px solid #8b5ab766;
+  border-radius:13px;
+  padding:13px;
+}
+.tile small {display:block;color:#cdb8e4}
+.tile strong {font-size:25px;color:#f0c8ff}
+.note {color:var(--muted);font-size:13px;line-height:1.5}
+.hidden {display:none}
+footer {text-align:center;padding:25px;color:#c8b9d8;font-size:12px}
+@media(max-width:420px) {
+  .grid {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">🌌</div>
+  <h1>ASTRO GERA</h1>
+  <p>GERADOR DE CONFIGURAÇÕES • FREE FIRE</p>
+</header>
+
+<main>
+<section class="panel">
+  <h2>📱 Seu aparelho</h2>
+
+  <label>Marca</label>
+  <select id="brand">
+    <option>Motorola</option>
+    <option>Samsung</option>
+    <option>iPhone</option>
+    <option>Xiaomi</option>
+  </select>
+
+  <label>Modelo do celular</label>
+  <input id="model" placeholder="Ex.: Moto G54, iPhone 13">
+
+  <label>Estilo de jogo</label>
+  <select id="style">
+    <option value="balanced">Equilibrado</option>
+    <option value="fast">Movimentação rápida</option>
+    <option value="control">Mais controle</option>
+  </select>
+
+  <button onclick="generate()">✨ GERAR SENSIBILIDADE</button>
+  <p class="note">Configurações sugeridas para você testar e ajustar conforme sua preferência.</p>
+</section>
+
+<section class="panel hidden" id="output">
+  <h2>🎯 SUA CONFIGURAÇÃO</h2>
+  <p id="device" class="note"></p>
+  <div class="result" id="values"></div>
+  <button onclick="copyConfig()">📋 COPIAR CONFIGURAÇÕES</button>
+</section>
+</main>
+
+<footer>ASTRO GERA • Projeto independente</footer>
+
+<script>
+const presets = {
+ balanced:{
+  Geral:[88,96],RedDot:[82,92],
+  "Mira 2x":[78,88],"Mira 4x":[68,80],
+  AWM:[35,48],Olhadinha:[65,78]
+ },
+ fast:{
+  Geral:[94,100],RedDot:[88,96],
+  "Mira 2x":[82,92],"Mira 4x":[74,85],
+  AWM:[38,52],Olhadinha:[72,85]
+ },
+ control:{
+  Geral:[80,90],RedDot:[74,86],
+  "Mira 2x":[70,82],"Mira 4x":[62,76],
+  AWM:[30,44],Olhadinha:[58,72]
+ }
+};
+
+let current = "";
+
+function generate() {
+ const brand = document.getElementById("brand").value;
+ const model = document.getElementById("model").value || "Não informado";
+ const style = document.getElementById("style").value;
+ const values = Object.entries(presets[style]).map(([name,range]) => {
+   return [name,Math.floor(Math.random()*(range[1]-range[0]+1))+range[0]];
+ });
+
+ current = "ASTRO GERA\n" + brand + " " + model + "\n" +
+ values.map(v => v[0]+": "+v[1]).join("\n");
+
+ document.getElementById("device").textContent = brand+" • "+model;
+ document.getElementById("values").innerHTML =
+ values.map(v => `<div class="tile"><small>${v[0]}</small><strong>${v[1]}</strong></div>`).join("");
+
+ document.getElementById("output").classList.remove("hidden");
+ document.getElementById("output").scrollIntoView({behavior:"smooth"});
+}
+
+function copyConfig() {
+ navigator.clipboard.writeText(current)
+ .then(() => alert("Configurações copiadas!"))
+ .catch(() => alert("Não foi possível copiar neste navegador."));
+}
+</script>
+</body>
+</html>
