@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10051f">
+<title>Astro Gera</title>
+<style>
+body {
+background: #10051f;
+color: white;
+font-family: Arial, sans-serif;
+text-align: center;
+padding: 25px;
+}
+h1 {
+color: #e65cff;
+font-size: 38px;
+}
+.card {
+background: #241337;
+padding: 25px;
+border-radius: 20px;
+margin-top: 25px;
+}
+select, input, button {
+width: 100%;
+padding: 15px;
+margin: 10px 0;
+border-radius: 12px;
+border: none;
+font-size: 16px;
+}
+button {
+background: linear-gradient(90deg,#e65cff,#54eaff);
+font-weight: bold;
+}
+#resultado {
+font-size: 20px;
+line-height: 2;
+}
+</style>
+</head>
+<body>
+
+<h1>✦ ASTRO GERA ✦</h1>
+<p>Seu gerador de sensibilidade</p>
+
+<div class="card">
+<h2>Configure seu aparelho</h2>
+
+<select id="aparelho">
+<option>Samsung</option>
+<option>Motorola</option>
+<option>Xiaomi</option>
+<option>iPhone</option>
+<option>Outro Android</option>
+</select>
+
+<input id="modelo" placeholder="Modelo do aparelho">
+
+<select id="estilo">
+<option value="equilibrado">Equilibrado</option>
+<option value="precisao">Precisão</option>
+<option value="rapido">Rápido</option>
+</select>
+
+<button onclick="gerar()">GERAR SENSIBILIDADE</button>
+
+<div id="resultado"></div>
+</div>
+
+<script>
+function gerar() {
+let estilo = document.getElementById("estilo").value;
+let valores = {
+equilibrado:[92,88,82,76,55,68],
+precisao:[86,82,78,72,50,62],
+rapido:[100,96,90,84,65,76]
+};
+let nomes = ["Geral","Ponto vermelho","Mira 2x","Mira 4x","AWM","Olhadinha"];
+let resultado = valores[estilo];
+document.getElementById("resultado").innerHTML =
+"<h2>✦ SUA SENSIBILIDADE ✦</h2>" +
+nomes.map((n,i)=>n+": "+resultado[i]).join("<br>");
+}
+</script>
+
+</body>
+</html>
